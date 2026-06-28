@@ -59,7 +59,6 @@ export default function IRRFCalculator() {
             <button key={m.id} onClick={() => { setMode(m.id); setResult(null); }}
               className={`profile-btn ${mode === m.id ? "active" : ""}`}
               style={{ gap: 8 }}>
-              <span style={{ color: mode === m.id ? "#003762" : "#5f6368" }}>{m.icon}</span>
               <span style={{ fontSize: 13, fontWeight: 600, color: "#202124" }}>{m.label}</span>
               <span style={{ fontSize: 11, color: "#9aa0a6" }}>{m.desc}</span>
             </button>

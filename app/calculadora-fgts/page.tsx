@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import FGTSCalculator from "@/components/FGTSCalculator";
+import FGTSTicker from "@/components/FGTSTicker";
+import FGTSSteps from "@/components/FGTSSteps";
 import FAQ from "@/components/FAQ";
 import RelatedTools from "@/components/RelatedTools";
 import JsonLd from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Calculadora FGTS 2026 — Depósitos, Rescisão, Saque-Aniversário",
-  description: "Use nossa calculadora e simulador FGTS gratuitos para calcular depósitos mensais, indenização por rescisão, saque-aniversário e FGTS do 13º salário. Atualizado em 2026.",
+  title: "FGTS Calculator & Simulator 2026 Gratuito, instantâneo e preciso.",
+  description: "Use nosso serviço gratuito, Calculadora FGTS e simulador FGTS para calcular depósitos mensais, indenização por rescisão de contrato, desconto em folha no aniversário e descontos do 13º salário. Atualizado em 2026.",
   alternates: { canonical: "https://icalculadorasalarioliquido.com.br/calculadora-fgts" },
   openGraph: {
     title: "Calculadora FGTS 2026 — Depósitos, Rescisão e Saque-Aniversário",
@@ -40,31 +42,86 @@ export default function FGTSPage() {
   return (
     <div style={{ background: "#f8f9fa" }}>
       {/* Hero */}
-      <section className="g-hero" style={{ padding: "72px 24px 80px" }}>
-        <div style={{ maxWidth: 860, margin: "0 auto", textAlign: "center" }}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(255,255,255,0.15)", borderRadius: 20, padding: "6px 16px", fontSize: 13, color: "#fff", marginBottom: 24 }}>
-            ✓ Baseado na Lei 8.036/90 · Atualizado 2026
-          </div>
-          <h1 style={{ fontSize: "clamp(24px, 4.5vw, 40px)", fontWeight: 700, color: "#fff", marginBottom: 16, lineHeight: 1.25 }}>
-            Calculadora e Simulador FGTS 2026
-          </h1>
-          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.85)", marginBottom: 28, maxWidth: 620, margin: "0 auto 28px", lineHeight: 1.7 }}>
-            Calcule depósitos mensais, estime saques, indenizações por rescisão e simule o crescimento futuro do FGTS. A ferramenta completa para todas as situações.
-          </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
-            {["✓ Lei 8.036/90", "✓ Sem login", "✓ Sem dados pessoais", "✓ Gratuito"].map((b) => (
-              <span key={b} style={{ background: "rgba(255,255,255,0.15)", borderRadius: 20, padding: "5px 14px", fontSize: 13, color: "#fff" }}>{b}</span>
-            ))}
+      <section className="g-hero" style={{ padding: "120px 0 80px", position: "relative", overflow: "hidden", display: "flex", alignItems: "center" }}>
+        {/* Video background */}
+        <div style={{ position: "absolute", inset: 0, zIndex: 0, pointerEvents: "none" }}>
+          <iframe
+            src="https://www.youtube.com/embed/VfhuszZxT90?autoplay=1&mute=1&loop=1&playlist=VfhuszZxT90&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
+            allow="autoplay; encrypted-media"
+            style={{ width: "177.78vh", minWidth: "100%", height: "56.25vw", minHeight: "110%", position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%) scale(1.1)", border: "none", opacity: 0.5 }}
+            title="hero background"
+          />
+          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, rgba(0,55,98,0.95) 0%, rgba(0,55,98,0.85) 35%, rgba(0,55,98,0.3) 55%, transparent 65%)" }} />
+        </div>
+        <div style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: 1200, margin: "0 auto", padding: "0 24px" }}>
+          <div style={{ maxWidth: 744, textAlign: "left" }}>
+            <h1 style={{ fontSize: "clamp(28px, 4vw, 48px)", fontWeight: 800, color: "#fff", marginBottom: 20, lineHeight: 1.2 }}>
+              Calculadora e Simulador FGTS 2026
+            </h1>
+            <p style={{ fontSize: 15, color: "rgba(255,255,255,0.9)", marginBottom: 20, lineHeight: 1.8 }}>
+              Calcule depósitos, verifique as contribuições do empregador, estime saques, indenizações por rescisão e simule o crescimento futuro do FGTS. Esta é a única ferramenta FGTS criada para atender a todas as situações, todos os segmentos e todas as suas dúvidas.
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 28 }}>
+              {[
+                "Não é necessário fazer login",
+                "Nenhum dado pessoal armazenado",
+                "Com base na Lei 8.036/90",
+                "Atualizado: fevereiro de 2026",
+              ].map((tag) => (
+                <span key={tag} style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.2)", borderRadius: 50, padding: "5px 14px", fontSize: 12, color: "rgba(255,255,255,0.9)", fontWeight: 500 }}>
+                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#ffd166" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <div style={{ marginBottom: 24 }}>
+              <p style={{ fontSize: 13, color: "rgba(255,255,255,0.65)", marginBottom: 16 }}>Selecione a ferramenta que melhor se adapta à sua situação. Ambas são explicadas logo abaixo.</p>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 20 }}>
+                <div style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)", borderRadius: 14, padding: "16px 18px" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
+                    <div style={{ width: 28, height: 28, background: "#ffd166", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#003762" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/></svg>
+                    </div>
+                    <span style={{ fontSize: 13, fontWeight: 700, color: "#ffd166" }}>FGTS Calculator</span>
+                  </div>
+                  <p style={{ fontSize: 12, color: "rgba(255,255,255,0.65)", lineHeight: 1.65, margin: 0 }}>Para dados atuais e legalmente verificáveis: depósitos mensais, indenização exata, valores de saque no aniversário, 13º salário e cálculos para domésticos.</p>
+                </div>
+                <div style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)", borderRadius: 14, padding: "16px 18px" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
+                    <div style={{ width: 28, height: 28, background: "rgba(255,209,102,0.2)", border: "1px solid rgba(255,209,102,0.4)", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffd166" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                    </div>
+                    <span style={{ fontSize: 13, fontWeight: 700, color: "rgba(255,255,255,0.9)" }}>FGTS Simulator</span>
+                  </div>
+                  <p style={{ fontSize: 12, color: "rgba(255,255,255,0.65)", lineHeight: 1.65, margin: 0 }}>Para projeções futuras e apoio à tomada de decisões: crescimento do saldo ao longo do tempo, modelagem de rendimento, elegibilidade para empréstimos e comparação de modalidades.</p>
+                </div>
+              </div>
+              <a href="#calculator" style={{ display: "inline-flex", alignItems: "center", background: "#ffd166", color: "#003762", fontWeight: 700, borderRadius: 50, padding: "14px 32px", fontSize: 15, textDecoration: "none", boxShadow: "0 2px 8px rgba(0,0,0,0.2)" }}>
+                Ir para a Calculadora →
+              </a>
+            </div>
+            <FGTSTicker />
           </div>
         </div>
       </section>
 
       {/* Calculator */}
-      <section style={{ padding: "40px 24px" }}>
+      <section id="calculator" style={{ padding: "40px 24px" }}>
         <div style={{ maxWidth: 960, margin: "0 auto" }}>
+          <div style={{ textAlign: "center", marginBottom: 32 }}>
+            <h2 style={{ fontSize: 26, fontWeight: 700, color: "#003762", marginBottom: 10 }}>
+              Calcule seu FGTS agora — resultado em segundos
+            </h2>
+            <p style={{ fontSize: 15, color: "#5f6368", lineHeight: 1.7, maxWidth: 560, margin: "0 auto" }}>
+              Utilizado por trabalhadores da CLT, equipes de RH e advogados trabalhistas.
+            </p>
+          </div>
           <FGTSCalculator />
         </div>
       </section>
+
+      {/* How to use — sticky scroll-jacked steps */}
+      <FGTSSteps />
 
       {/* Deposit rates */}
       <section style={{ background: "#fff", padding: "48px 24px", borderTop: "1px solid #dadce0" }}>

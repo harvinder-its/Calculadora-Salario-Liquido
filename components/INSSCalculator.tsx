@@ -68,7 +68,6 @@ export default function INSSCalculator() {
             <button key={t.id} onClick={() => { setWorkerType(t.id); setResult(null); }}
               className={`profile-btn ${workerType === t.id ? "active" : ""}`}
               style={{ gap: 8 }}>
-              <span style={{ color: workerType === t.id ? "#003762" : "#5f6368" }}>{t.icon}</span>
               <span style={{ fontSize: 12, fontWeight: 600, color: "#202124", lineHeight: 1.3 }}>{t.label}</span>
               <span style={{ fontSize: 11, color: "#9aa0a6" }}>{t.rates}</span>
             </button>

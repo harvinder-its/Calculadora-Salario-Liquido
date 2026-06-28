@@ -50,7 +50,7 @@ const faqs = [
 ];
 
 export default function FAQ({ items }: { items?: { q: string; a: string }[] }) {
-  const [open, setOpen] = useState<number | null>(null);
+  const [open, setOpen] = useState<number | null>(0);
   const list = items ?? faqs;
 
   return (
@@ -66,11 +66,16 @@ export default function FAQ({ items }: { items?: { q: string; a: string }[] }) {
               <path d="M7 10l5 5 5-5z"/>
             </svg>
           </button>
-          {open === i && (
-            <div style={{ padding: "0 20px 16px", fontSize: 13, color: "#5f6368", lineHeight: 1.6, borderTop: "1px solid #f1f3f4" }}>
-              <div style={{ paddingTop: 12 }}>{faq.a}</div>
+          <div style={{
+            display: "grid",
+            gridTemplateRows: open === i ? "1fr" : "0fr",
+            transition: "grid-template-rows 0.3s ease",
+            borderTop: "1px solid #f1f3f4",
+          }}>
+            <div style={{ overflow: "hidden" }}>
+              <div style={{ padding: "12px 20px 16px", fontSize: 13, color: "#5f6368", lineHeight: 1.6 }}>{faq.a}</div>
             </div>
-          )}
+          </div>
         </div>
       ))}
     </div>

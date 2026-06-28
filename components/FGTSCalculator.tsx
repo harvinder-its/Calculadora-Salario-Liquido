@@ -86,7 +86,6 @@ export default function FGTSCalculator() {
             <button key={t.id} onClick={() => { setEmploymentType(t.id); setResult(null); }}
               className={`profile-btn ${employmentType === t.id ? "active" : ""}`}
               style={{ gap: 8 }}>
-              <span style={{ color: employmentType === t.id ? "#003762" : "#5f6368" }}>{t.icon}</span>
               <span style={{ fontSize: 13, fontWeight: 600, color: "#202124" }}>{t.label}</span>
               <span style={{ fontSize: 11, color: "#9aa0a6" }}>{(t.rate * 100).toFixed(0)}% FGTS</span>
             </button>
